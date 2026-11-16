@@ -1,26 +1,25 @@
-# Определение стоимости автомобилей — сервис «Не бит, не крашен»
+# Car Price Prediction
+ML model for quick market price estimation of used cars based on technical specifications.
 
-ML-модель для быстрой оценки рыночной стоимости автомобиля с пробегом на основе технических характеристик.
+## Data
+- **Source:** local used car sales service 
+- **Size:** 354,368 records, 16 features
+- **Features:** technical specifications (body type, gearbox, power, mileage, brand, model), listing dates, price (target variable)
 
-## Данные
-- **Источник:** сервис по продаже автомобилей с пробегом «Не бит, не крашен»
-- **Размер:** 354 368 записей, 16 признаков
-- **Признаки:** технические характеристики (тип кузова, коробка передач, мощность, пробег, марка, модель), даты анкеты, цена (целевой признак)
+## Workflow
+- Data preprocessing: type conversion (datetime), filling missing values in categorical features, removing explicit and implicit duplicates
+- Distribution analysis and anomaly removal (price ≤ 100, power ≤ 20, zero registration month)
+- Correlation analysis (Phik)
+- Two pipelines: Linear Regression (OHE + StandardScaler) and LightGBM (native categorical feature support)
+- Model comparison across three metrics: RMSE, training time, prediction time
 
-## Ход работы
-- Предобработка данных: приведение типов (datetime), заполнение пропусков в категориальных признаках, удаление явных и неявных дубликатов
-- Анализ распределений и удаление аномалий (цена ≤ 100, мощность ≤ 20, нулевой месяц регистрации)
-- Корреляционный анализ (Phik)
-- Подготовка двух пайплайнов: для линейной регрессии (OHE + StandardScaler) и для LightGBM (нативная поддержка категориальных признаков)
-- Сравнение моделей по трём метрикам: RMSE, время обучения, время предсказания
+## Key Findings
+- **Linear Regression:** RMSE ≈ 3158.5 (exceeds threshold of 2500), fit_time = 37.05 sec, pred_time = 0.5 sec
+- **LightGBM:** RMSE ≈ 1646.6, fit_time = 3.83 sec, pred_time = 1.91 sec
+- **Final model:** LightGBM, test RMSE = 1626.8 — the only model meeting the client's quality requirements
+- **Recommendation:** LightGBM selected as the production model — delivers fast and accurate price estimates for app users
 
-## Ключевые выводы
-- **Линейная регрессия:** RMSE ≈ 3158.5 (не проходит порог 2500), fit_time = 37.05 сек, pred_time = 0.5 сек
-- **LightGBM:** RMSE ≈ 1646.6, fit_time = 3.83 сек, pred_time = 1.91 сек
-- **Финальная модель:** LightGBM, RMSE на тестовой выборке = 1626.8 — единственная модель, удовлетворяющая требованиям заказчика по качеству
-- **Рекомендация:** LightGBM выбрана как финальная модель — обеспечивает быстрые и точные оценки стоимости для пользователей приложения
-
-## Стек
+## Tech Stack
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
 ![Pandas](https://img.shields.io/badge/Pandas-lightgrey)
 ![Scikit--learn](https://img.shields.io/badge/Scikit--learn-lightgrey)
@@ -28,8 +27,8 @@ ML-модель для быстрой оценки рыночной стоимо
 ![Phik](https://img.shields.io/badge/Phik-lightgrey)
 ![Seaborn](https://img.shields.io/badge/Seaborn-lightgrey)
 
-## Структура репозитория
+## Repository Structure
 ```
-├── car_price_prediction_lightgbm.ipynb  # основной ноутбук
+├── car_price_prediction_lightgbm.ipynb  # main notebook
 └── README.md
 ```
